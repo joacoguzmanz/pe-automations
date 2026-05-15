@@ -14,10 +14,11 @@ const records = await base(process.env.COBRANZAS_TABLE_ID)
 
 records.forEach((record) => {
   console.log({
-    factura: record.get('Nº Factura'),
-    importe: record.get('Importe'),
-    email: record.get('Email'),
-    consorcio: record.get('ConsName'),
-    administrador: record.get('AdminName'),
+    factura: record.get("Nº Factura"),
+    importe: record.get("Importe"),
+    email: record.get("Email"),
+    consorcio: record.get("ConsName"),
+    administrador: record.get("AdminName"),
+    facturante: record.get("CuitName"),
   });
 });

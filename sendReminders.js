@@ -1,3 +1,4 @@
+import bankData from "./bankData.js";
 import Airtable from "airtable";
 import { Resend } from "resend";
 import "dotenv/config";
@@ -7,12 +8,10 @@ const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY }).base(
 );
 const resend = new Resend(process.env.RESEND_API_KEY);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const scheduledAt = new Date("2026-05-15T03:30:00.000Z").toISOString();
 
 const records = await base(process.env.COBRANZAS_TABLE_ID)
   .select({
     filterByFormula: `{Estado} = "ENVIADO"`,
-    maxRecords: 1,
   })
   .all();
 
@@ -33,6 +32,7 @@ records.forEach((record) => {
     factura: record.get("Nº Factura") ?? "—",
     consorcio: record.get("ConsName")?.[0] ?? "—",
     importe: record.get("Importe") ?? 0,
+    facturante: record.get("CuitName") ?? "-",
   });
 });
 
@@ -52,10 +52,12 @@ for (const [email, data] of Object.entries(grouped)) {
     .join("");
 
   const total = data.invoices.reduce((sum, inv) => sum + inv.importe, 0);
+  const facturante = data.invoices[0].facturante;
+  const bankSection = bankData[facturante] ?? "";
 
   const html = `
     <p>Buenas tardes,</p>
-    <p>Tenemos las siguientes facturas pendientes de pago:</p>
+    <p>Envío recordatorio de pago correspondiente a las siguientes facturas:</p>
     <table style="border-collapse: collapse; width: 100%;">
       <thead>
         <tr>
@@ -72,16 +74,17 @@ for (const [email, data] of Object.entries(grouped)) {
         </tr>
       </tbody>
     </table>
-    <p>Me avisan la fecha de pago por favor. Si las facturas ya fueron abonadas solicito comprobantes.</p>
-    <p>Saludos,<br>Joaquin</p>
+    <p>También adjunto los datos bancarios para realizar la transferencia:</p>
+    ${bankSection}
+    <p>Saludos cordiales,<br>Lisset Guzmán<br>Cobranzas<br><a href="https://www.porteroelectrico.com" target="_blank">www.porteroelectrico.com</a></p>
   `;
 
   const { error } = await resend.emails.send({
     from: "Portero Eléctrico <noreply@mail.porteroelectrico.com>",
-    to: "joaquingusman77@gmail.com",
+    replyTo: "cobranzas@porteroelectrico.com",
+    to: email,
     subject: "Facturas pendientes de pago",
     html,
-    scheduledAt
   });
 
   if (error) {

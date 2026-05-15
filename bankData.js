@@ -1,0 +1,33 @@
+const bankData = {
+  '5 ARTURO': `
+    <p><strong>JUAN ARTURO GUZMÁN</strong><br>
+    CUIT: 20190462510<br>
+    CUENTA: CA $ 0917/01117557/25<br>
+    CBU: 0150917901000117557252<br>
+    ALIAS: PORTERO.ELECTRICO</p>
+  `,
+  '6 JOAQUIN': `
+    <p><strong>JOAQUÍN ISAAC GUZMÁN</strong><br>
+    CUIT: 20-42247946-6<br>
+    CUENTA: 05200113198249<br>
+    CBU: 0150520701000131982496<br>
+    ALIAS: INTERCOM.PORTERO</p>
+  `,
+  'SHEILA': `
+    <p><strong>CINDY SHEILA ZÚÑIGA</strong><br>
+    CUIT: 27190462434<br>
+    CUENTA: 000000390200082462<br>
+    CBU: 0290039110000000824625<br>
+    ALIAS: INTERCOM.ARTURO</p>
+  `,
+  '2 NAHUEL': `
+    <p><strong>KEVIN NAHUEL RUIZ</strong><br>
+    CUIT: 20374334612<br>
+    CBU: 0290022310000716388639<br>
+    CUENTA: 000402200071638863<br>
+    ALIAS: SERVICE.PORTERO<br>
+    BANCO CIUDAD</p>
+  `,
+};
+
+export default bankData;
